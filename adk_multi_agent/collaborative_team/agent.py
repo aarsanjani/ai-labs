@@ -32,7 +32,7 @@ from ..shared.tools import (
 
 fact_checker = Agent(
     name="fact_checker",
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash",
     mode="single_turn",
     instruction="""You are a fact-checking specialist. When given a claim or
 statement, verify it and return a concise verdict:
@@ -45,7 +45,7 @@ Be precise and cite your reasoning.""",
 
 deep_researcher = Agent(
     name="deep_researcher",
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash",
     mode="task",
     instruction="""You are a thorough research analyst. When given a topic:
 1. Identify 3-5 key aspects worth investigating.
@@ -59,7 +59,7 @@ Structure your output clearly with headers and bullet points.""",
 
 report_writer = Agent(
     name="report_writer",
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash",
     mode="task",
     instruction="""You are an expert technical writer. When given research
 findings, compile them into a well-structured report:
@@ -78,7 +78,7 @@ Include the word count at the end of the report.""",
 
 root_agent = Agent(
     name="research_director",
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash",
     sub_agents=[fact_checker, deep_researcher, report_writer],
     instruction="""You are a Research Director coordinating a team of specialists.
 Your role is to understand the user's research needs and delegate to the

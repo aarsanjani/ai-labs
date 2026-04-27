@@ -11,7 +11,7 @@ Architecture:
         "FEATURE_REQUEST":  handle_feature_request,
         "QUESTION":         handle_question,
         "FEEDBACK":         handle_feedback,
-    } -> format_response
+    }
 """
 
 from google.adk import Agent, Event, Workflow
@@ -31,7 +31,7 @@ class Classification(BaseModel):
 
 classifier_agent = Agent(
     name="classifier_agent",
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash",
     instruction="""You are a support-ticket classifier. Analyse the user's
 message and classify it into exactly ONE of these categories:
   - BUG_REPORT
@@ -63,50 +63,51 @@ def route_by_category(node_input: str) -> Event:
     return Event(route=category)
 
 
-def handle_bug_report(node_input: str) -> str:
+def handle_bug_report():
     """Process a bug report classification."""
-    return (
-        "**Bug Report Acknowledged**\n\n"
-        "Your issue has been logged in our bug tracker. "
-        "A developer will triage it within 24 hours.\n\n"
-        f"Details: {node_input}"
-    )
-
-
-def handle_feature_request(node_input: str) -> str:
-    """Process a feature request classification."""
-    return (
-        "**Feature Request Received**\n\n"
-        "Thank you for the suggestion! It has been added to our "
-        "product backlog for review in the next sprint planning.\n\n"
-        f"Details: {node_input}"
-    )
-
-
-def handle_question(node_input: str) -> str:
-    """Process a question classification."""
-    return (
-        "**Question Received**\n\n"
-        "Your question has been routed to our knowledge base. "
-        "A support agent will respond shortly.\n\n"
-        f"Details: {node_input}"
-    )
-
-
-def handle_feedback(node_input: str) -> str:
-    """Process a feedback classification."""
-    return (
-        "**Feedback Appreciated**\n\n"
-        "Thank you for sharing your thoughts! Your feedback "
-        "helps us improve our product.\n\n"
-        f"Details: {node_input}"
-    )
-
-
-def format_response(node_input: str) -> Event:
-    """Format the final response as a user-facing message."""
     return Event(
-        message=f"{node_input}\n\n---\n*Processed by Graph Workflow Pipeline*"
+        message=(
+            "**Bug Report Acknowledged**\n\n"
+            "Your issue has been logged in our bug tracker. "
+            "A developer will triage it within 24 hours.\n\n"
+            "---\n*Processed by Graph Workflow Pipeline*"
+        )
+    )
+
+
+def handle_feature_request():
+    """Process a feature request classification."""
+    return Event(
+        message=(
+            "**Feature Request Received**\n\n"
+            "Thank you for the suggestion! It has been added to our "
+            "product backlog for review in the next sprint planning.\n\n"
+            "---\n*Processed by Graph Workflow Pipeline*"
+        )
+    )
+
+
+def handle_question():
+    """Process a question classification."""
+    return Event(
+        message=(
+            "**Question Received**\n\n"
+            "Your question has been routed to our knowledge base. "
+            "A support agent will respond shortly.\n\n"
+            "---\n*Processed by Graph Workflow Pipeline*"
+        )
+    )
+
+
+def handle_feedback():
+    """Process a feedback classification."""
+    return Event(
+        message=(
+            "**Feedback Appreciated**\n\n"
+            "Thank you for sharing your thoughts! Your feedback "
+            "helps us improve our product.\n\n"
+            "---\n*Processed by Graph Workflow Pipeline*"
+        )
     )
 
 
@@ -125,9 +126,5 @@ root_agent = Workflow(
                 "FEEDBACK": handle_feedback,
             },
         ),
-        (handle_bug_report, format_response),
-        (handle_feature_request, format_response),
-        (handle_question, format_response),
-        (handle_feedback, format_response),
     ],
 )
